@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bwk24pdvuf8ux"]
+
+[ext_resource type="PackedScene" uid="uid://osye0mseo6w2" path="res://judador.tscn" id="1_wcbw0"]
+[ext_resource type="Shader" uid="uid://f456f7kx33i4" path="res://lineas_dash.gdshader" id="3_jet0j"]
+[ext_resource type="Script" uid="uid://bgang5ygp4vj8" path="res://efecto_dash.gd" id="3_rnrx8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mvlbn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_57qmd"]
+
+[sub_resource type="Sky" id="Sky_yf5fn"]
+sky_material = SubResource("ProceduralSkyMaterial_57qmd")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+sky = SubResource("Sky_yf5fn")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jet0j"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_rnrx8"]
+noise = SubResource("FastNoiseLite_jet0j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("3_jet0j")
+shader_parameter/noise = SubResource("NoiseTexture2D_rnrx8")
+shader_parameter/line_count = 8.0
+shader_parameter/distortion_power = 0.034
+shader_parameter/line_falloff = 0.5
+shader_parameter/mask_size = 0.35
+shader_parameter/mask_edge = 0.75
+shader_parameter/animation_speed = 12.0
+shader_parameter/blur_strength = 0.002
+shader_parameter/effect_power = 0.0
+shader_parameter/dash_lateral = 0.0
+shader_parameter/dash_side = 0.0
+shader_parameter/tunnel_offset = Vector2(0, 0)
+shader_parameter/tunnel_line_color = Color(0.8, 0.9, 1, 0.7)
+shader_parameter/tunnel_line_density = 0.65
+shader_parameter/tunnel_line_falloff = 0.35
+shader_parameter/tunnel_zoom = 0.01
+shader_parameter/lateral_edge_width = 0.42
+
+[node name="main" type="Node3D" unique_id=783413143]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=127272896]
+texture_filter = 2
+material = SubResource("ShaderMaterial_mvlbn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+mouse_target = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1245334847]
+handle_input_locally = false
+size = Vector2i(1152, 648)
+size_2d_override = Vector2i(1152, 648)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="CSGBox3D" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1458704049]
+transform = Transform3D(1, 0, 0, 0, 1.6869204, 0, 0, 0, 2.1060162, -0.36273003, -0.9320667, 0.28720284)
+use_collision = true
+size = Vector3(123.29575, 0.26324463, 73.22605)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1814969285]
+transform = Transform3D(1, 0, 0, 0, 1.6869204, 0, 0, 0, 2.1060162, 0.49950027, -0.31164014, 3.354584)
+use_collision = true
+size = Vector3(0.001, 0.5305234, 3.9215088)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1123542485]
+transform = Transform3D(1, 0, 0, 0, 1.6869204, 0, 0, 0, 2.1060162, -0.49804688, 7.1136236, 0.17301896)
+use_collision = true
+size = Vector3(1.9960938, 0.1497345, 3.9215088)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1565821371]
+transform = Transform3D(0.99999994, 0, 0, 0, 1.9601344, -0.80142814, 0, 1.2402967, 1.2665579, 3.0975533, 4.1008983, 0.7981323)
+use_collision = true
+size = Vector3(1.9492188, 0.1497345, 6.1902466)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1752127973]
+transform = Transform3D(0.055634715, 0, -1.0288638, 0, 1.6869204, 0, 2.1048949, 0, 0.027194016, 2.3945951, 1.1433076, 6.4309564)
+use_collision = true
+size = Vector3(1, 0.1497345, 3.9215088)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=1459358669]
+transform = Transform3D(1, 0, 0, 0, 1.6869204, 0, 0, 0, 2.1060162, 9.079285, 9.079801, -7.7799487)
+use_collision = true
+size = Vector3(20.890991, 11.53668, 1.2440186)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="SubViewportContainer/SubViewport" unique_id=756968240]
+transform = Transform3D(1, 0, 0, 0, 1.6869204, 0, 0, 0, 2.106016, -4.3342314, 3.113037, -3.7555072)
+use_collision = true
+size = Vector3(9.668463, 4.9367905, 0.60131836)
+
+[node name="judador" parent="SubViewportContainer/SubViewport" unique_id=1380430270 instance=ExtResource("1_wcbw0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5550804, -0.41785312, -13.206016)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=999130338]
+environment = SubResource("Environment_g4v7s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=133329920]
+transform = Transform3D(1, 0, 0, 0, 0.6113949, 0.7913257, 0, -0.7913257, 0.6113949, 0, 14.398487, 8.011742)
+shadow_enabled = true
+
+[node name="efecto dash" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=962632415 node_paths=PackedStringArray("speed_effect_color_rect")]
+script = ExtResource("3_rnrx8")
+speed_effect_color_rect = NodePath("ColorRect")
+
+[node name="ColorRect" type="ColorRect" parent="SubViewportContainer/SubViewport/efecto dash" unique_id=1823893630]
+material = SubResource("ShaderMaterial_yf5fn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

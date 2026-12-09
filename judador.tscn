@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://osye0mseo6w2"]
+
+[ext_resource type="Script" uid="uid://clua6kf5cdysy" path="res://judador.gd" id="1_u68oo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u68oo"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
+
+[node name="judador" type="CharacterBody3D" unique_id=1380430270]
+script = ExtResource("1_u68oo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=563488351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_u68oo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=2036748374]
+mesh = SubResource("CapsuleMesh_yf5fn")
+
+[node name="cabeza" type="Node3D" parent="." unique_id=2030458784]
+
+[node name="Camera3D" type="Camera3D" parent="cabeza" unique_id=349836273]
+transform = Transform3D(1, 0, 0, 0, 1.1671834, 0, 0, 0, 1, 0, 1.6607347, -0.3321464)
